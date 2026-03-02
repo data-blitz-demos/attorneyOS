@@ -211,6 +211,21 @@ body {
   z-index: 1;
 }
 
+.intelligence-landing-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #f8fafc;
+  text-shadow:
+    0 12px 28px rgba(4, 11, 20, 0.44),
+    0 0 24px rgba(56, 189, 248, 0.12);
+}
+
 .intelligence-landing-art {
   display: grid;
   place-items: center;
