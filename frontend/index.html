@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deposition Contradiction Demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="background-glow"></div>
+    <main class="layout">
+      <header class="app-brand-header" aria-label="Application brand">
+        <img src="/static/assets/data-blitz-logo.png" alt="Data-Blitz Demo logo" class="brand-logo app-brand-logo" />
+      </header>
+      <div class="tab-nav" role="tablist" aria-label="Application Sections">
+        <button
+          id="tabLandingBtn"
+          class="tab-btn active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tabPageLanding"
+          data-tab-target="landing"
+        >
+          Home
+        </button>
+        <button
+          id="tabIntelligenceBtn"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tabPageIntelligence"
+          data-tab-target="intelligence"
+        >
+          Deposition
+        </button>
+        <button
+          id="tabProvisioningBtn"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tabPageProvisioning"
+          data-tab-target="provisioning"
+        >
+          Case
+        </button>
+        <button
+          id="tabObservablesBtn"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tabPageObservables"
+          data-tab-target="observables"
+        >
+          Observables
+        </button>
+        <button
+          id="tabFineTuningBtn"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tabPageFineTuning"
+          data-tab-target="fine_tuning"
+        >
+          Fine Tuning
+        </button>
+        <button
+          id="tabAdminBtn"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tabPageAdmin"
+          data-tab-target="admin"
+        >
+          Admin
+        </button>
+      </div>
+
+      <section id="tabPageLanding" class="tab-page">
+        <section id="intelligenceLanding" class="panel intelligence-landing">
+          <div class="intelligence-landing-art">
+            <video
+              class="intelligence-landing-video"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+              poster="/static/assets/data-blitz-logo.png"
+              aria-label="Home page looping lawyer video"
+            >
+              <source src="/static/assets/home-lawyer-loop.mov" type="video/quicktime" />
+            </video>
+          </div>
+        </section>
+      </section>
+
+      <section id="tabPageIntelligence" class="tab-page hidden">
+        <div id="intelligenceWorkspace" class="intelligence-layout">
+          <section class="panel timeline-panel">
+            <div class="timeline-head">
+              <h2>Deposition Timeline</h2>
+              <div class="timeline-controls">
+                <button id="timelineBack" class="secondary" type="button">Back</button>
+                <button id="timelineForward" class="secondary" type="button">Forward</button>
+              </div>
+            </div>
+            <div class="actions-row intelligence-actions">
+              <button id="saveIntelligenceBtn" class="secondary" type="button">Save Changes</button>
+              <button id="duplicateCaseBtn" class="secondary" type="button">Duplicate to New Case</button>
+            </div>
+            <div id="timeline" class="timeline-strip"></div>
+          </section>
+
+          <section class="panel risk-panel">
+            <h2 class="scores-title">Risk Scores</h2>
+            <div id="depositionList" class="deposition-list"></div>
+          </section>
+
+          <section class="panel detail-panel">
+            <section id="conflictDetailPanel" class="conflict-detail-block">
+              <h2>Conflict Detail</h2>
+              <div id="detailEmpty" class="muted">Select a deposition to inspect contradictions.</div>
+              <div id="detailBody" class="hidden">
+                <h3 id="detailWitness"></h3>
+                <p id="detailSummary"></p>
+                <h4>Overall Short Answer</h4>
+                <p id="detailExplanation" class="explanation"></p>
+                <div class="actions-row detail-analysis-actions">
+                  <button id="computeSentimentBtn" class="secondary" type="button" disabled>
+                    Compute Sentiment
+                  </button>
+                </div>
+                <div id="detailSentiment" class="detail-sentiment hidden"></div>
+                <h4>Detail Items (click any item to re-analyze)</h4>
+                <ul id="detailContradictions" class="contradiction-list"></ul>
+                <div id="focusedReasoning" class="focused-reasoning hidden">
+                  <h4>Focused Re-Analysis</h4>
+                  <div id="reasoningProgress" class="reasoning-progress hidden">
+                    <span class="activity-indicator small" aria-hidden="true"></span>
+                    <span>Persona:Attorney is processing this item...</span>
+                    <span id="reasoningClock" class="activity-clock">0.0s</span>
+                  </div>
+                  <div class="actions-row focused-reasoning-actions">
+                    <button id="summarizeFocusedReasoningBtn" class="secondary" type="button" disabled>
+                      Summarize
+                    </button>
+                  </div>
+                  <p id="focusedReasoningBody" class="explanation"></p>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <section class="panel chat-panel">
+            <h2>Persona:Attorney Chat</h2>
+            <div id="chatMessages" class="chat-messages"></div>
+            <div id="chatProgress" class="chat-progress hidden">
+              <span class="activity-indicator small" aria-hidden="true"></span>
+              <span>Persona:Attorney is reasoning...</span>
+              <span id="chatClock" class="activity-clock">0.0s</span>
+            </div>
+            <form id="chatForm" class="chat-form">
+              <textarea
+                id="chatInput"
+                class="chat-input-box"
+                rows="2"
+                placeholder="Ask what action to take next..."
+              ></textarea>
+              <button id="chatSendBtn" type="submit">Send</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section id="tabPageProvisioning" class="tab-page hidden">
+        <div class="provisioning-layout">
+          <section class="panel case-panel">
+            <div class="case-index-head">
+              <h2>Case Index</h2>
+              <span class="muted">Saved cases</span>
+            </div>
+            <div class="actions-row case-actions">
+              <button id="refreshCasesBtn" class="secondary" type="button">Refresh Cases</button>
+            </div>
+            <div id="caseList" class="case-index-list"></div>
+          </section>
+
+          <section class="panel control-panel">
+            <h2 class="section-title">Case Controls</h2>
+
+            <div class="form-grid">
+              <label>
+                Case ID
+                <input id="caseId" type="text" placeholder="Select or enter a case id" />
+              </label>
+              <label>
+                Deposition Folder
+                <input
+                  id="directory"
+                  type="text"
+                  list="directoryOptions"
+                  placeholder="Type or select a deposition folder path"
+                  aria-label="Deposition folder selection"
+                />
+                <datalist id="directoryOptions"></datalist>
+              </label>
+              <label>
+                LLM
+                <select id="llmSelect" aria-label="LLM selection">
+                  <option value="openai::gpt-5.2">ChatGPT - gpt-5.2</option>
+                </select>
+              </label>
+              <label class="toggle-label">
+                <input id="skipReassess" type="checkbox" />
+                Fast ingest mode (skip full case reassess)
+              </label>
+              <label class="toggle-label">
+                <input id="traceStreamToggle" type="checkbox" />
+                Thought Stream (live)
+              </label>
+            </div>
+
+            <div class="actions-row">
+              <button id="newCaseBtn" class="secondary" type="button">New Blank Case</button>
+              <button id="importDepositionBtn" class="secondary" type="button">Import Deposition</button>
+              <button id="importDepositionFolderBtn" class="secondary" type="button">Import Folder</button>
+              <input
+                id="importDepositionInput"
+                type="file"
+                accept=".txt,text/plain"
+                multiple
+                class="hidden"
+                aria-label="Import deposition files"
+              />
+              <input
+                id="importDepositionFolderInput"
+                type="file"
+                multiple
+                webkitdirectory
+                directory
+                class="hidden"
+                aria-label="Import deposition folder"
+              />
+              <button id="ingestBtn">Load.Depositions</button>
+              <button id="stopInferenceBtn" class="secondary danger" type="button" disabled>Stop Inferencing</button>
+              <button id="saveCaseBtn" class="secondary" type="button">Save Case</button>
+              <button id="refreshBtn" class="secondary">Refresh Case</button>
+              <button id="refreshModelsBtn" class="secondary" type="button">Refresh Models</button>
+            </div>
+
+            <div class="status-row">
+              <span id="statusIndicator" class="activity-indicator hidden" aria-hidden="true"></span>
+              <span id="statusClock" class="activity-clock hidden">0.0s</span>
+              <div id="status" class="status">Ready.</div>
+            </div>
+            <details class="graph-rag-dropdown">
+              <summary>Ontology &amp; Graph RAG</summary>
+              <section class="graph-rag-controls">
+                <label>
+                  Graph Ontology (*.owl)
+                  <div class="path-picker-row">
+                    <input
+                      id="ontologyPath"
+                      type="text"
+                      list="ontologyOptions"
+                      value="/data/ontology/*.owl"
+                      placeholder="Type or select an OWL file path"
+                      aria-label="Ontology file path selection"
+                    />
+                    <button id="ontologyBrowseBtn" class="secondary" type="button">Browse</button>
+                  </div>
+                  <datalist id="ontologyOptions"></datalist>
+                </label>
+                <div class="actions-row graph-actions">
+                  <button id="loadOntologyBtn" class="secondary" type="button">Load Ontology</button>
+                  <button id="openGraphBrowserBtn" class="secondary" type="button">Open Graph Browser</button>
+                </div>
+                <section class="graph-rag-query">
+                  <label>
+                    Graph RAG Question
+                    <input
+                      id="graphRagQuestion"
+                      type="text"
+                      placeholder="Ask a legal ontology question..."
+                      aria-label="Graph RAG question"
+                    />
+                  </label>
+                  <label class="toggle-label">
+                    <input id="graphRagToggle" type="checkbox" checked />
+                    RAG Processing (Neo4j retrieval)
+                  </label>
+                  <label class="toggle-label">
+                    <input id="graphRagStreamToggle" type="checkbox" checked />
+                    RAG Stream (log RAG input + LLM prompt + output)
+                  </label>
+                  <div class="actions-row graph-actions">
+                    <button id="graphRagAskBtn" class="secondary" type="button">Ask Graph RAG</button>
+                    <button id="graphRagClearBtn" class="secondary" type="button">Clear Graph RAG</button>
+                  </div>
+                  <div id="graphRagAnswer" class="graph-rag-answer muted">
+                    Ask a question to run retrieval from Neo4j ontology and generate an answer.
+                  </div>
+                  <div class="graph-rag-monitor-wrap">
+                    <h4>Graph Retrieval Monitor</h4>
+                    <div id="graphRagMonitor" class="graph-rag-monitor muted">
+                      No graph inference cycles captured yet.
+                    </div>
+                  </div>
+                </section>
+              </section>
+            </details>
+          </section>
+
+        </div>
+      </section>
+
+      <section id="tabPageObservables" class="tab-page hidden">
+        <div class="observables-layout">
+          <section id="traceStreamPanel" class="panel trace-panel hidden">
+            <div class="trace-live-head">
+              <h3>Thought Stream</h3>
+              <span id="traceMeta" class="muted">No active thought-stream session.</span>
+            </div>
+            <div class="trace-window-controls">
+              <button id="traceOlderBtn" class="secondary" type="button" disabled>Older</button>
+              <button id="traceNewerBtn" class="secondary" type="button" disabled>Newer</button>
+              <span id="traceWindowMeta" class="muted">Window: 0-0</span>
+            </div>
+            <textarea
+              id="traceLive"
+              class="trace-live-box"
+              readonly
+              aria-label="Sliding window thought-stream viewer"
+            >Thought stream is off. Enable Thought Stream to view live events.</textarea>
+          </section>
+
+          <section class="panel metrics-panel">
+            <button
+              id="metricsTextToggle"
+              class="metrics-toggle-text"
+              type="button"
+              aria-expanded="false"
+              aria-controls="metricsBody"
+            >
+              Observables
+            </button>
+            <div id="metricsBody" class="metrics-body hidden">
+              <div class="metrics-head">
+                <button id="refreshMetricsBtn" class="secondary" type="button">Refresh Metrics</button>
+              </div>
+              <div class="metrics-meta">
+                <span id="metricsSampleMeta" class="muted">Sample: 0 runs</span>
+                <span id="metricsStorageMeta" class="muted">Thought Stream DB: unknown</span>
+              </div>
+              <div id="metricsGrid" class="metrics-grid"></div>
+              <div class="metrics-subhead">
+                <h3>Correctness & Drift Observables</h3>
+                <span class="muted">Concrete formulas and thresholds</span>
+              </div>
+              <div id="correctnessGrid" class="metrics-grid"></div>
+              <section id="metricTrendPanel" class="metric-trend-inline hidden" aria-labelledby="metricTrendTitle">
+                <div class="metric-trend-surface">
+                  <div class="overlay-head">
+                    <div>
+                      <h3 id="metricTrendTitle">Observable Trend</h3>
+                      <span id="metricTrendMeta" class="muted">Double-click a card to graph it over time.</span>
+                    </div>
+                    <button
+                      id="metricTrendCloseBtn"
+                      class="secondary"
+                      type="button"
+                      aria-label="Close observable trend"
+                    >
+                      Close
+                    </button>
+                  </div>
+                  <div class="metric-trend-copy">
+                    <p id="metricTrendBody" class="metric-detail-body"></p>
+                    <div class="metric-trend-chart-shell">
+                      <svg
+                        id="metricTrendSvg"
+                        class="metric-trend-svg"
+                        viewBox="0 0 860 360"
+                        preserveAspectRatio="none"
+                      ></svg>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="tabPageFineTuning" class="tab-page hidden">
+        <div class="fine-tuning-layout">
+          <section class="panel">
+            <div class="admin-head">
+              <h2>Fine Tuning</h2>
+            </div>
+            <p class="muted">
+              This workspace is reserved for model tuning controls, dataset preparation, and training job review.
+            </p>
+            <p class="muted">
+              The tab is in place and ready for the next step when you want to define the fine-tuning workflow.
+            </p>
+          </section>
+        </div>
+      </section>
+
+      <section id="tabPageAdmin" class="tab-page hidden">
+        <div class="admin-layout">
+          <section class="panel admin-panel">
+            <div class="admin-head">
+              <h2>Admin</h2>
+              <span class="muted">Operational diagnostics and generated reports</span>
+            </div>
+            <div class="subtab-nav" role="tablist" aria-label="Admin Sections">
+              <button
+                id="adminTabUsersBtn"
+                class="subtab-btn active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="adminTabPageUsers"
+              >
+                Users
+              </button>
+              <button
+                id="adminTabTestBtn"
+                class="subtab-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="adminTabPageTest"
+              >
+                Test
+              </button>
+            </div>
+            <section id="adminTabPageUsers" class="subtab-page">
+              <div class="admin-tools-grid">
+                <section class="admin-tool-card">
+                  <div class="admin-report-head">
+                    <h3>Add User</h3>
+                  </div>
+                  <p class="muted">
+                    Authorization order: <strong>Open</strong>, <strong>Admin</strong>,
+                    <strong>Expert User</strong>, <strong>User</strong>, <strong>Read Only</strong>.
+                  </p>
+                  <div class="admin-user-create-actions">
+                    <button id="adminAddUserBtn" class="secondary" type="button">Add User</button>
+                  </div>
+                  <div id="adminUserCreatePanel" class="admin-user-create-panel hidden">
+                    <div class="admin-user-form-grid">
+                      <input
+                        id="adminUserFirstName"
+                        type="text"
+                        placeholder="First Name"
+                        aria-label="User first name"
+                      />
+                      <input
+                        id="adminUserLastName"
+                        type="text"
+                        placeholder="Last Name"
+                        aria-label="User last name"
+                      />
+                      <select id="adminUserAuthorization" aria-label="User authorization level">
+                        <option value="user" selected>User</option>
+                        <option value="open">Open</option>
+                        <option value="admin">Admin</option>
+                        <option value="expert_user">Expert User</option>
+                        <option value="read_only">Read Only</option>
+                      </select>
+                    </div>
+                    <div class="admin-user-form-actions">
+                      <button id="adminSaveUserBtn" class="secondary" type="button">Save User</button>
+                      <button id="adminCancelUserBtn" class="secondary" type="button">Cancel</button>
+                    </div>
+                  </div>
+                  <div id="adminUserFeedback" class="admin-user-feedback muted">
+                    Click Add User to enter a first name, last name, and authorization level.
+                  </div>
+                </section>
+                <section class="admin-tool-card">
+                  <div class="admin-report-head">
+                    <h3>Saved Users</h3>
+                    <div class="admin-user-list-actions">
+                      <button id="adminGetUsersBtn" class="secondary" type="button">Get Users</button>
+                      <button id="adminRefreshUsersBtn" class="secondary" type="button">Refresh Users</button>
+                    </div>
+                  </div>
+                  <label class="admin-user-select-shell">
+                    <span class="muted">Select User</span>
+                    <select id="adminUserSelect" aria-label="Select current user">
+                      <option value="">No users available</option>
+                    </select>
+                  </label>
+                  <div id="adminUserSelectedMeta" class="muted">No user selected.</div>
+                  <div id="adminUserList" class="admin-user-list muted">No users added yet.</div>
+                </section>
+              </div>
+            </section>
+            <section id="adminTabPageTest" class="subtab-page hidden">
+              <div class="admin-tools-grid">
+                <section class="admin-tool-card">
+                  <div class="admin-report-head">
+                    <h3>Collected Test Log Output</h3>
+                    <div class="admin-user-list-actions">
+                      <button id="adminRunTestsBtn" class="secondary" type="button">Run All Tests</button>
+                      <button id="adminRefreshTestLogBtn" class="secondary" type="button">Refresh Logs</button>
+                    </div>
+                  </div>
+                  <p id="adminTestLogSummary" class="muted">
+                    Test log output will appear here after the current test report is parsed.
+                  </p>
+                  <textarea
+                    id="adminTestLogOutput"
+                    class="admin-test-log"
+                    readonly
+                    aria-label="Collected test log output"
+                  >No test log output loaded.</textarea>
+                </section>
+              </div>
+              <div class="admin-report-head">
+                <h3>Pytest HTML Report</h3>
+                <a
+                  class="secondary admin-report-link"
+                  href="/admin/test-report"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open In New Tab
+                </a>
+              </div>
+              <p class="muted">
+                This view renders the current <code>reports/tests.html</code> artifact, including pass/fail metrics.
+              </p>
+              <div class="admin-report-frame-shell">
+                <iframe
+                  id="adminTestReportFrame"
+                  class="admin-report-frame"
+                  src="/admin/test-report"
+                  title="Pytest HTML report"
+                  loading="lazy"
+                ></iframe>
+              </div>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+    <section
+      id="metricDetailPanel"
+      class="overlay-modal metric-detail-modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="metricDetailTitle"
+    >
+      <div class="overlay-surface metric-detail-surface">
+        <div class="overlay-head">
+          <h3 id="metricDetailTitle">Observable Detail</h3>
+          <button id="metricDetailCloseBtn" class="secondary" type="button" aria-label="Close observable detail">
+            Close
+          </button>
+        </div>
+        <div class="metric-detail-copy">
+          <p id="metricDetailBody" class="metric-detail-body"></p>
+        </div>
+      </div>
+    </section>
+    <section
+      id="ontologyBrowserModal"
+      class="overlay-modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ontologyBrowserTitle"
+    >
+      <div class="overlay-surface ontology-browser-surface">
+        <div class="overlay-head">
+          <h3 id="ontologyBrowserTitle">Ontology File Browser</h3>
+          <button id="ontologyBrowserCloseBtn" class="secondary" type="button" aria-label="Close ontology browser">
+            Close
+          </button>
+        </div>
+        <div class="overlay-meta">
+          <span id="ontologyBrowserPath" class="muted">Current folder:</span>
+          <div class="actions-row overlay-actions">
+            <button id="ontologyBrowserUpBtn" class="secondary" type="button">Up</button>
+            <button id="ontologyBrowserUseFolderBtn" class="secondary" type="button">Use Folder (*.owl)</button>
+            <button id="ontologyBrowserRefreshBtn" class="secondary" type="button">Refresh</button>
+          </div>
+        </div>
+        <div id="ontologyBrowserList" class="browser-list"></div>
+      </div>
+    </section>
+    <section
+      id="adminUserDetailPanel"
+      class="overlay-modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="adminUserDetailTitle"
+    >
+      <div class="overlay-surface admin-user-detail-surface">
+        <div class="overlay-head">
+          <h3 id="adminUserDetailTitle">Current Users</h3>
+          <button id="adminUserDetailCloseBtn" class="secondary" type="button" aria-label="Close user list detail">
+            Close
+          </button>
+        </div>
+        <div class="overlay-meta">
+          <span id="adminUserDetailMeta" class="muted">Selected user:</span>
+        </div>
+        <div class="admin-user-detail-copy">
+          <textarea
+            id="adminUserDetailBody"
+            class="admin-user-detail-textbox"
+            readonly
+            aria-label="Current users detail"
+          ></textarea>
+        </div>
+      </div>
+    </section>
+    <footer class="legal-footer">
+      <span>© 2026 Data-Blitz Inc. All rights reserved.</span>
+      <span>Author: Paul Harvener.</span>
+    </footer>
+
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>

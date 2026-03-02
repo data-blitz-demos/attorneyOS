@@ -1,0 +1,8 @@
+Case ID: {case_id}
+File Name: {file_name}
+Use this JSON schema for your output (strictly follow keys/types):
+{schema_json}
+
+Return one JSON object matching the schema from this raw text:
+
+{raw_text}
